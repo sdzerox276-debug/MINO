@@ -1,0 +1,4 @@
+Project new name: ZYRA
+Old name: MINO
+Assistant personality: Female
+Assistant voice: Hindi Female (ElevenLabs)
