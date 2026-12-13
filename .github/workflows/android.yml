@@ -1,5 +1,5 @@
 
-name: Build MINO APK
+name: Build ZYRA APK
 
 on:
   push:
@@ -12,12 +12,18 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Extract project
         run: unzip -q MINO_Android_Starter.zip -d project
+
+      - name: Add ZYRA Voice
+        run: |
+          mkdir -p project/MINO_Android_Starter/app/src/main/assets
+          cp "ElevenLabs_2026-12-13T00_59_44_Neerja M - Expressive Chatty Gossip Girl_pvc_s50_sim75_v4.mp3" project/MINO_Android_Starter/app/src/main/assets/zyra.mp3
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -30,10 +36,9 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+      - name: Build ZYRA APK
         working-directory: project/MINO_Android_Starter
         run: |
-        
           cat >> app/build.gradle.kts <<'EOF'
 
           android {
@@ -49,10 +54,11 @@ jobs:
               }
           }
           EOF
+
           gradle --no-daemon assembleDebug
 
-      - name: Upload APK
+      - name: Upload ZYRA APK
         uses: actions/upload-artifact@v4
         with:
-          name: MINO-APK
+          name: ZYRA-APK
           path: project/MINO_Android_Starter/app/build/outputs/apk/debug/app-debug.apk
